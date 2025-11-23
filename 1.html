@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Ride</title>
+
+    <!-- Leaflet Mapa -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="1.css">
+</head>
+
+<body>
+
+    <header>
+        SMART RIDE
+        <p style="font-size:14px; opacity:.8; margin:0;">Tu ruta, tu tiempo, tu ciudad</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Mapa de Sucre – Buses en Movimiento</h2>
+
+        <div id="map"></div>
+
+        <h2>Unidades Cercanas</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Línea 1</h3>
+                <p>Unidades activas: 4</p>
+                <p>Zona: Central – Mercado Negro</p>
+                <button>Reservar asiento</button>
+            </div>
+
+            <div class="card">
+                <h3>Línea 12</h3>
+                <p>Unidades activas: 5</p>
+                <p>Zona: Cementerio – Calle Dalence</p>
+                <button>Reservar asiento</button>
+            </div>
+
+            <div class="card">
+                <h3>Línea 33</h3>
+                <p>Unidades activas: 5</p>
+                <p>Zona: Alto Munaypata – Terminal</p>
+                <button>Reservar asiento</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Smart Ride © 2025
+    </footer>
+
+    <!-- Script del mapa con buses -->
+    <script>
+        // Crear mapa centrado en Sucre
+        var map = L.map('map').setView([-19.043, -65.259], 14);
+
+        // Capa del mapa
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18
+        }).addTo(map);
+
+        // Ícono de bus
+        var busIcon = L.icon({
+            iconUrl: 'https://cdn-icons-png.flaticon.com/512/61/61499.png',
+            iconSize: [38, 38],
+            iconAnchor: [19, 38]
+        });
+
+        // Coordenadas de buses por línea
+        var buses = [
+            // LÍNEA 1 (4 buses)
+            { lat: -19.040, lng: -65.255, linea: "Línea 1" },
+            { lat: -19.042, lng: -65.258, linea: "Línea 1" },
+            { lat: -19.044, lng: -65.260, linea: "Línea 1" },
+            { lat: -19.046, lng: -65.262, linea: "Línea 1" },
+
+            // LÍNEA 12 (5 buses)
+            { lat: -19.048, lng: -65.259, linea: "Línea 12" },
+            { lat: -19.049, lng: -65.257, linea: "Línea 12" },
+            { lat: -19.047, lng: -65.256, linea: "Línea 12" },
+            { lat: -19.045, lng: -65.253, linea: "Línea 12" },
+            { lat: -19.043, lng: -65.250, linea: "Línea 12" },
+
+            // LÍNEA 33 (5 buses)
+            { lat: -19.050, lng: -65.262, linea: "Línea 33" },
+            { lat: -19.051, lng: -65.260, linea: "Línea 33" },
+            { lat: -19.052, lng: -65.258, linea: "Línea 33" },
+            { lat: -19.053, lng: -65.256, linea: "Línea 33" },
+            { lat: -19.054, lng: -65.254, linea: "Línea 33" }
+        ];
+
+        // Crear marcadores y simular movimiento
+        buses.forEach((b, index) => {
+            let marker = L.marker([b.lat, b.lng], { icon: busIcon }).addTo(map);
+            marker.bindPopup("Bus " + b.linea);
+
+            // Movimiento suave
+            setInterval(() => {
+                let newLat = b.lat + (Math.random() - 0.5) * 0.0005;
+                let newLng = b.lng + (Math.random() - 0.5) * 0.0005;
+                marker.setLatLng([newLat, newLng]);
+            }, 1800);
+        });
+    </script>
+
+</body>
+</html>
